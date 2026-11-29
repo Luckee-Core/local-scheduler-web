@@ -27,8 +27,14 @@ export const TaskDetailPage = () => {
 
   useEffect(() => {
     void dispatch(getAllTasksThunk());
-    void dispatch(getAllRunsThunk(200));
   }, [dispatch]);
+
+  useEffect(() => {
+    if (!currentTask.id) {
+      return;
+    }
+    void dispatch(getAllRunsThunk({ limit: 200, taskId: currentTask.id }));
+  }, [currentTask.id, dispatch]);
 
   useEffect(() => {
     dispatch(TaskDetailBuilderActions.resetConfigurationUi());

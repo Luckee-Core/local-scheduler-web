@@ -1,10 +1,15 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { SchedulerRunStatus } from '@/model';
 
 type SchedulerBuilderState = {
   isLoadingTasks: boolean;
   isLoadingRuns: boolean;
   runningTaskIds: string[];
   lastError: string | null;
+  /** Runs page filter: task id, or '' for all tasks. */
+  runsFilterTaskId: string;
+  /** Runs page filter: run status, or '' for any status. */
+  runsFilterStatus: SchedulerRunStatus | '';
 };
 
 const initialState: SchedulerBuilderState = {
@@ -12,6 +17,8 @@ const initialState: SchedulerBuilderState = {
   isLoadingRuns: false,
   runningTaskIds: [],
   lastError: null,
+  runsFilterTaskId: '',
+  runsFilterStatus: '',
 };
 
 export const schedulerBuilderSlice = createSlice({
@@ -34,6 +41,12 @@ export const schedulerBuilderSlice = createSlice({
     },
     setLastError: (state, action: PayloadAction<string | null>) => {
       state.lastError = action.payload;
+    },
+    setRunsFilterTaskId: (state, action: PayloadAction<string>) => {
+      state.runsFilterTaskId = action.payload;
+    },
+    setRunsFilterStatus: (state, action: PayloadAction<SchedulerRunStatus | ''>) => {
+      state.runsFilterStatus = action.payload;
     },
   },
 });

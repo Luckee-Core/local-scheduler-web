@@ -1,18 +1,19 @@
-import { getAllRuns } from '@/api/runs';
+import { getAllRuns, type GetAllRunsParams } from '@/api/runs/getAllRuns';
 import { RunsActions } from '@/store/dumps/runs';
 import { SchedulerBuilderActions } from '@/store/builders/schedulerBuilder';
 import type { AppThunk } from '@/store/store';
 
 /**
- * Loads run history from the express API.
+ * Loads run history from the express API (replaces the runs dump).
+ * Pass `taskId` / `status` to filter server side so older runs are not crowded out.
  */
 export const getAllRunsThunk =
-  (limit = 100): AppThunk<Promise<200 | 400 | 500>> =>
+  (params: GetAllRunsParams = {}): AppThunk<Promise<200 | 400 | 500>> =>
   async (dispatch) => {
     dispatch(SchedulerBuilderActions.setLoadingRuns(true));
     dispatch(SchedulerBuilderActions.setLastError(null));
 
-    const result = await getAllRuns(limit);
+    const result = await getAllRuns(params);
 
     dispatch(SchedulerBuilderActions.setLoadingRuns(false));
 

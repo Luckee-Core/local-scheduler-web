@@ -14,8 +14,8 @@ export const TaskDetailRunHistory = () => {
   const schedulerBuilder = useAppSelector((state) => state.schedulerBuilder);
 
   const handleRefresh = useCallback(() => {
-    void dispatch(getAllRunsThunk(200));
-  }, [dispatch]);
+    void dispatch(getAllRunsThunk({ limit: 200, taskId: currentTask.id }));
+  }, [currentTask.id, dispatch]);
 
   const taskRuns = useMemo(
     () =>
