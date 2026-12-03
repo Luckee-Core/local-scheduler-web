@@ -22,6 +22,7 @@ Architecture Decision Records (ADRs) for **nextjs-template** and Next.js apps cr
 16. [032 – App layout header and breadcrumbs](./032-app-layout-header-and-breadcrumbs.md) — lucide sidebar toggle, breadcrumb trail.
 17. [033 – Detail page layout chrome](./033-detail-page-layout-chrome.md) — `detailPageStyles`, full-width detail routes.
 18. [035 – List table filter bars](./035-list-table-filter-bars.md) — `listFilterBarStyles` / `listTableStyles` when tables have filters.
+19. [036 – Direct local API](./036-direct-local-api.md) — browser calls the loopback scheduler API directly; no `src/app/api` proxy (exception to same-origin proxy).
 
 Stripe ADRs (014 in template) are **not applicable**.
 

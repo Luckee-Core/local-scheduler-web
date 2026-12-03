@@ -2,7 +2,7 @@
 
 BEFORE implementing ANY feature, you MUST:
 1. Read `.cursor/architecture/README.md`.
-2. Read the relevant ADRs (**001–013**, **015–016**, **032–033**, **035**).
+2. Read the relevant ADRs (**001–013**, **015–016**, **032–033**, **035–036**).
 3. Follow documented patterns EXACTLY; if no pattern exists, add an ADR first.
 
 ## Redux — zero selector functions
@@ -45,7 +45,8 @@ BEFORE implementing ANY feature, you MUST:
 4. `cursor-pointer` on interactive controls per [016](./architecture/016-interactive-cursor-affordance.md).
 
 ### API
-1. Handlers in `src/app/api/**/route.ts`; thin handlers, typed DTOs.
+1. Browser calls go through `src/api/_shared/request-api.ts` + `src/config/api.ts` straight to the local scheduler API (`http://127.0.0.1:3022`); no `src/app/api` proxy in this app per [036](./architecture/036-direct-local-api.md).
+2. `src/api/**` called from thunks only; typed DTOs; no secrets in `NEXT_PUBLIC_*`.
 
 ### Files
 1. kebab-case, one export per file, barrel `index.ts` per folder per [005](./architecture/005-file-organization.md).
@@ -62,3 +63,4 @@ BEFORE implementing ANY feature, you MUST:
 - [032 – App layout header and breadcrumbs](./architecture/032-app-layout-header-and-breadcrumbs.md)
 - [033 – Detail page layout chrome](./architecture/033-detail-page-layout-chrome.md)
 - [035 – List table filter bars](./architecture/035-list-table-filter-bars.md)
+- [036 – Direct local API](./architecture/036-direct-local-api.md)
